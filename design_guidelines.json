@@ -1,0 +1,209 @@
+{
+  "app_name": "Finca Bodega",
+  "personality": "3 Editorial Mobile",
+  "personality_one_liner": "A calm, premium dashboard for heritage cellar management, emphasizing earthy textures, deep wine tones, and refined typography.",
+  "theme": {
+    "light": {
+      "surface": "#FDFBF7",
+      "onSurface": "#2D2826",
+      "surfaceSecondary": "#F5F2EA",
+      "onSurfaceSecondary": "#4A4341",
+      "surfaceTertiary": "#EBE5D9",
+      "onSurfaceTertiary": "#5C5451",
+      "surfaceInverse": "#2D2826",
+      "onSurfaceInverse": "#FDFBF7",
+      "brand": "#7A282E",
+      "brandPrimary": "#7A282E",
+      "onBrandPrimary": "#FDFBF7",
+      "brandSecondary": "#984047",
+      "onBrandSecondary": "#FDFBF7",
+      "brandTertiary": "#F0E5E6",
+      "onBrandTertiary": "#7A282E",
+      "success": "#425E49",
+      "onSuccess": "#FDFBF7",
+      "warning": "#B48248",
+      "onWarning": "#FDFBF7",
+      "error": "#B03D3D",
+      "onError": "#FDFBF7",
+      "info": "#567382",
+      "onInfo": "#FDFBF7",
+      "border": "#EBE5D9",
+      "borderStrong": "#C8BFAF",
+      "divider": "#EBE5D9"
+    },
+    "dark": {
+      "surface": "#1A1817",
+      "onSurface": "#EBE5D9",
+      "surfaceSecondary": "#262322",
+      "onSurfaceSecondary": "#C8BFAF",
+      "surfaceTertiary": "#363230",
+      "onSurfaceTertiary": "#A89F95",
+      "surfaceInverse": "#FDFBF7",
+      "onSurfaceInverse": "#1A1817",
+      "brand": "#8A353C",
+      "brandPrimary": "#8A353C",
+      "onBrandPrimary": "#FDFBF7",
+      "brandSecondary": "#A54B52",
+      "onBrandSecondary": "#FDFBF7",
+      "brandTertiary": "#3A2022",
+      "onBrandTertiary": "#EBAEAF",
+      "success": "#53755C",
+      "onSuccess": "#FDFBF7",
+      "warning": "#C59458",
+      "onWarning": "#1A1817",
+      "error": "#C24F4F",
+      "onError": "#FDFBF7",
+      "info": "#6A8B9D",
+      "onInfo": "#1A1817",
+      "border": "#363230",
+      "borderStrong": "#4A4341",
+      "divider": "#363230"
+    }
+  },
+  "typography": {
+    "displayFontFamily": "CormorantGaramond-Medium",
+    "textFontFamily": "Inter-Regular",
+    "scale": {
+      "sm": 14,
+      "base": 16,
+      "lg": 18,
+      "xl": 22,
+      "2xl": 28
+    }
+  },
+  "spacing": {
+    "rule": "Handle spacing correctly dont have extra spaces where its not required, handle padding and margin corectly and subtle for buttons and components",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": 0,
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": false,
+    "do's": ["Skip glass entirely for Editorial Mobile (Personality 3). Use solid surfaceSecondary or brandTertiary for elevation."],
+    "dont's": ["Do not use expo-blur. Clashes with the editorial/paper aesthetic."]
+  },
+  "haptics": {
+    "enabled": true,
+    "NO_TOLERANCE": "always have switcher in settings or profile page",
+    "library": "expo-haptics",
+    "events": {
+      "tab_switch": "selection",
+      "toggle_switch_flip": "selection",
+      "segmented_control_change": "selection",
+      "filter_chip_select": "selection",
+      "slider_drag_end": "selection",
+      "primary_cta_tap": "impact_medium",
+      "submission_success": "notification_success",
+      "submission_error": "notification_error",
+      "pull_to_refresh_trigger": "impact_light",
+      "long_press_confirm": "impact_heavy"
+    },
+    "wiring": "Haptic calls live inside these components (Button primary, TabBar item, SegmentedControl, FilterChip, switch, slider) they fire automatically on use. Dev agent does NOT wire haptics ad-hoc per screen."
+  },
+  "platform_libraries": {
+    "tabs": {
+      "ios": "NativeTabs (from expo-router/unstable-native-tabs)",
+      "android": "Tabs (from expo-router)"
+    },
+    "glass": {
+      "ios": "solid surfaceSecondary",
+      "android": "solid surfaceSecondary",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "gradient": "expo-linear-gradient",
+    "blur": "none",
+    "haptics": "expo-haptics",
+    "safe_area": "react-native-safe-area-context",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler",
+    "icons": "@expo/vector-icons"
+  },
+  "screens": [
+    {
+      "name": "Inici",
+      "purpose": "Dashboard displaying high-level cellar status, current stock, bottled this month, active lots, production bar chart, and pending tasks.",
+      "states": {
+        "loading": "Skeleton cards with shimmer effect, maintaining the layout of dashboard metrics and chart.",
+        "empty": "No data yet. Illustration of an empty wine glass, suggesting to start a harvest or add a lot.",
+        "error": "Failed to load dashboard data. Button to retry."
+      }
+    },
+    {
+      "name": "Producció",
+      "purpose": "Track active wine lots, including fermentation states, initial litres, deposits, and subtabs for Additives/Yeasts and Movements.",
+      "states": {
+        "loading": "List of skeleton lot cards.",
+        "empty": "No active production lots. 'Afegeix Nou Lot' primary button.",
+        "error": "Could not fetch production data."
+      }
+    },
+    {
+      "name": "Estoc i Vendes",
+      "purpose": "Manage bulk/bottled stock and track sales, profits, and discounts, utilizing simple charts and low-stock alerts.",
+      "states": {
+        "loading": "Skeleton list for inventory and sales data.",
+        "empty": "Stock is empty. 'Afegeix Estoc' CTA.",
+        "error": "Error loading inventory."
+      }
+    },
+    {
+      "name": "Més",
+      "purpose": "Access point for operational tasks: Verema (Harvest entry), Embotellat (Bottling entry), Neteja (Cleaning logs), and Exportació (Excel).",
+      "states": {
+        "loading": "Fast list load of menu items, rarely empty.",
+        "empty": "Not applicable (static menu).",
+        "error": "Not applicable."
+      }
+    }
+  ],
+  "images": {
+    "dashboard_hero": {
+      "light": "https://images.unsplash.com/photo-1760140014362-8f522354ae54?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwxfHx2aW5leWFyZCUyMGxhbmRzY2FwZSUyMGJyaWdodCUyMGxpZ2h0fGVufDB8fHx8MTc3OTIwOTY1Mnww&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1776191707331-756db467464b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHwxfHx3aW5lJTIwY2VsbGFyJTIwb2FrJTIwYmFycmVscyUyMGRhcmt8ZW58MHx8fHwxNzc5MjA5NjUyfDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Vineyard landscape for light mode, oak barrels in a dark cellar for dark mode."
+    },
+    "verema_harvest": {
+      "light": "https://images.pexels.com/photos/10922960/pexels-photo-10922960.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "dark": "https://images.pexels.com/photos/10922960/pexels-photo-10922960.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Harvesting red grapes."
+    },
+    "embotellat_bottles": {
+      "light": "https://images.unsplash.com/photo-1644326925909-b1ea9995261a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwxfHx3aW5lJTIwYm90dGxlcyUyMHdpbmVyeXxlbnwwfHx8fDE3NzkyMDk2NTJ8MA&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1644326925909-b1ea9995261a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwxfHx3aW5lJTIwYm90dGxlcyUyMHdpbmVyeXxlbnwwfHx8fDE3NzkyMDk2NTJ8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Wine bottles stacked."
+    }
+  },
+  "chip_row": {
+    "height": 56,
+    "chip_height": 36,
+    "layout": "Horizontal scroll only, no flexWrap, sits outside the scrollable list as a sibling in the sticky header stack.",
+    "states": "Renders identically across Loading/Empty/Error/Loaded."
+  },
+  "instructions_to_main_agent": [
+    "Follow the 3 Editorial Mobile personality strictly. Avoid glassmorphism, stick to solid elevations (shadow 0) with rich padding.",
+    "Use Phosphor Thin or Regular icons to maintain the elegant aesthetic.",
+    "The typography pair is Cormorant Garamond for headings/display and Inter for text. Make sure these are loaded via expo-font.",
+    "Color logic: success (green), warning (yellow/ochre), error (red), and info (blue/slate) must be used strictly for their semantic purpose. The info color has been set to slate blue per user request.",
+    "Ensure all haptics are wired via a global util that checks a toggle in the settings. Provide an in-app setting switch in the 'Més' tab or a dedicated 'Configuració' screen to toggle haptics and theme.",
+    "In the Dashboard, implement simple charts (bars for production, lines for sales). Use a floating action button (FAB) for quick actions.",
+    "Export functionality requires multi-sheet Excel generation. Make sure to integrate a library like xlsx.",
+    "When displaying images (like hero header in the Dashboard), use the gradient scrim pattern (top to bottom fade to surfaceInverse) behind text to ensure contrast.",
+    "Top filter chip rows (like in the Estoc/Vendes tab to switch between bulk and bottled) must follow the fixed height and horizontal scroll rule strictly.",
+    "DO NOT ADD ANY UNNECESSARY zIndex. Do not add excessive bottom spacing. Handle safe area properly."
+  ]
+}
