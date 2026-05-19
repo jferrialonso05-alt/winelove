@@ -1,0 +1,17 @@
+# Render.com configuration - Finca Bodega backend
+services:
+  - type: web
+    name: finca-bodega-api
+    runtime: python
+    region: frankfurt
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MONGO_URL
+        sync: false  # Set manually in Render dashboard (MongoDB Atlas connection string)
+      - key: DB_NAME
+        value: finca_bodega
+      - key: PYTHON_VERSION
+        value: "3.11"
